@@ -1,5 +1,7 @@
 package learntrack.entity;
 
+import learntrack.util.IdGenerator;
+
 public class Course {
 
 
@@ -8,6 +10,15 @@ public class Course {
     private String description;
     private int durationInWeeks;
     private boolean active;
+
+    public Course(String courseName, String description, int durationInWeeks, boolean active) {
+        this.id = IdGenerator.getNextStudentId();
+        this.courseName = courseName;
+        this.description = description;
+        this.durationInWeeks = durationInWeeks;
+        this.active = active;
+    }
+
 
     public String getCourseName() {
         return courseName;
