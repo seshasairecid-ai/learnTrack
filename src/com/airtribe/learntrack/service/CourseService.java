@@ -1,21 +1,26 @@
 package learntrack.service;
 
 import learntrack.entity.Course;
-import java.util.ArrayList;
+import learntrack.enums.CourseStatus;
+import learntrack.exception.EntityNotFoundException;
+import learntrack.repository.CourseRepository;
 
-public class CourseService {
-    public static ArrayList<Course> courses=new ArrayList<>();
+public class CourseService extends CourseRepository {
 
-    public void addCourse(String courseName, String description, int durationInWeeks, boolean active){
-        Course c=new Course(courseName,description,durationInWeeks,active);
-        courses.add(c);
+    public void addCourse(String courseName, String description, int durationInWeeks, CourseStatus.courseStatus status){
+        createNewCourse(courseName,description,durationInWeeks,status);
     }
 
-    public static void activateOrDeactivate(int id,boolean isActive){
+    public static void activateOrDeactivateCourse(int id,String status){
         Course c=fetchCourseById(id);
-        c.setActive(isActive);
+        if(c!=null) c.setStatus(CourseStatus.courseStatus.valueOf(status));
+        else System.out.println("enter valid course id");
     }
     public static void listCourses() {
+        if(courses.isEmpty()){
+            System.out.println("There are no courses.\n" + "Tip: Use “Add new course” from the menu to create the first course.\n");
+            return;
+        }
         System.out.println("Total courses : "+ courses.size());
         int count=1;
         for(Course c:courses){
@@ -25,23 +30,18 @@ public class CourseService {
         }
     }
 
-    public static Course fetchCourseById(int searchId) {
-        boolean isFound=false;
+    public static Course fetchCourseById(int CourseId) {
         for(Course c:courses){
-            if(c.getId()==searchId){
-                isFound=true;
-                return c;
-            }
+            if(c.getId()==CourseId) return c;
         }
-        if(!isFound) System.out.println("Invalid course id");
-        return null;
+        throw new EntityNotFoundException("Course", CourseId);
     }
 
     public static void courseDetails(Course c){
         System.out.println("Id is: " + c.getId());
         System.out.println("Course name : " + c.getCourseName());
         System.out.println("Description: " + c.getDescription());
-        System.out.println("durationInWeeks is: " + c.getDurationInWeeks());
-        System.out.println("is course active: " + c.isActive());
+        System.out.println("Course duration In Weeks: " + c.getDurationInWeeks());
+        System.out.println("Course status: " + c.getStatus());
     }
 }

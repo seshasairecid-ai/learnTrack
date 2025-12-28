@@ -1,31 +1,24 @@
 package learntrack.entity;
 
+import learntrack.enums.CourseStatus;
 import learntrack.util.IdGenerator;
 
 public class Course {
-
 
     private int id;
     private String courseName;
     private String description;
     private int durationInWeeks;
-    private boolean active;
+    private CourseStatus.courseStatus status;
 
-    public Course(String courseName, String description, int durationInWeeks, boolean active) {
-        this.id = IdGenerator.getNextStudentId();
+    public Course(){}
+
+    public Course(String courseName, String description, int durationInWeeks, CourseStatus.courseStatus status) {
+        this.id = IdGenerator.getNextCourseId();
         this.courseName = courseName;
         this.description = description;
         this.durationInWeeks = durationInWeeks;
-        this.active = active;
-    }
-
-
-    public String getCourseName() {
-        return courseName;
-    }
-
-    public void setCourseName(String courseName) {
-        this.courseName = courseName;
+        this.status = status;
     }
 
     public int getId() {
@@ -34,6 +27,14 @@ public class Course {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public String getCourseName() {
+        return courseName;
+    }
+
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
     }
 
     public String getDescription() {
@@ -52,14 +53,12 @@ public class Course {
         this.durationInWeeks = durationInWeeks;
     }
 
-    public boolean isActive() {
-        return active;
+    public CourseStatus.courseStatus getStatus() {
+        return status;
     }
 
-    public void setActive(boolean active) {
-        this.active = active;
+    public void setStatus(CourseStatus.courseStatus status) {
+        this.status = status;
     }
-
-
 
 }

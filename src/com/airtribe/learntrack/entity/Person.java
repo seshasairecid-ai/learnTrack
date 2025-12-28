@@ -12,7 +12,10 @@ public abstract class Person {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
+        System.out.println("the student id is: " + id);
     }
+
+    public Person() {}
 
     public int getId() {
         return id;
