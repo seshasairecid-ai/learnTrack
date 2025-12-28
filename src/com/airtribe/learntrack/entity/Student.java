@@ -16,9 +16,14 @@ public class Student extends Person{
 
     // constructor overloading - Student without email
     public Student(String firstName, String lastName, String batch,boolean active) {
-        super(IdGenerator.getNextStudentId(),firstName,lastName,null);
+        super(IdGenerator.getNextStudentId(),firstName,lastName,"Not Provided");
         this.batch=batch;
         this.active=active;
+    }
+
+    public Student(){
+        super();
+
     }
 
     public String getBatch() {
@@ -38,9 +43,18 @@ public class Student extends Person{
     }
 
     @Override
+    public int getId(){
+        return super.getId();
+    }
+
+    @Override
     public String getDisplayName(){
-        String name= super.getDisplayName();
-        return "student name is: "+name;
+        return super.getDisplayName();
+    }
+
+    @Override
+    public String getEmail(){
+        return super.getEmail();
     }
 
 }

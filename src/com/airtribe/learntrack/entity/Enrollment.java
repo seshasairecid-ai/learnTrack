@@ -1,16 +1,26 @@
 package learntrack.entity;
 
 import learntrack.enums.EnrollmentStatus;
+import learntrack.util.IdGenerator;
 
 import java.time.LocalDate;
 
 public class Enrollment {
-
     private int id;
     private int studentId;
     private int courseId;
     private java.time.LocalDate enrollmentDate;
     private EnrollmentStatus.enrollmentStatus status;
+
+    public Enrollment(int studentId, int courseId, LocalDate enrollmentDate, EnrollmentStatus.enrollmentStatus status) {
+        this.id = IdGenerator.getNextEnrollmentId();
+        this.studentId = studentId;
+        this.courseId = courseId;
+        this.enrollmentDate = enrollmentDate;
+        this.status = status;
+    }
+
+    public Enrollment() {}
 
     public LocalDate getEnrollmentDate() {
         return enrollmentDate;
